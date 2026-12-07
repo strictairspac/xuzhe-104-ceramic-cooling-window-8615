@@ -8,6 +8,13 @@ export function readState(): State | undefined {
     const data = JSON.parse(localStorage.getItem(key) ?? 'null')
     if (!data || !Array.isArray(data.items) || !Array.isArray(data.runs) || !Array.isArray(data.handoffs)) return
     if (!['operator', 'reviewer', 'reader'].includes(data.role)) return
+    if (!Array.isArray(data.batches)) data.batches = []
+    for (const item of data.items) {
+      if (!item.origin) item.origin = 'base'
+    }
+    for (const run of data.runs) {
+      if (!Array.isArray(run.inputIds)) run.inputIds = undefined
+    }
     return data
   } catch {
     return undefined

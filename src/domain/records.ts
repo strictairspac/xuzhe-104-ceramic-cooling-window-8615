@@ -27,6 +27,8 @@ export const seedRecords: Item[] = [
     "name": "关门计时",
     "group": "课堂曲线",
     "note": "模拟起点。",
+    "recorder": "一号记录仪",
+    "origin": "base",
     "values": {
       "minute": 0,
       "temperature": 132
@@ -37,6 +39,8 @@ export const seedRecords: Item[] = [
     "name": "十分钟记录",
     "group": "课堂曲线",
     "note": "风门完全闭合。",
+    "recorder": "一号记录仪",
+    "origin": "base",
     "values": {
       "minute": 10,
       "temperature": 111
@@ -47,6 +51,8 @@ export const seedRecords: Item[] = [
     "name": "二十五分钟记录",
     "group": "课堂曲线",
     "note": "首次经过温区上沿。",
+    "recorder": "一号记录仪",
+    "origin": "base",
     "values": {
       "minute": 25,
       "temperature": 95
@@ -57,6 +63,8 @@ export const seedRecords: Item[] = [
     "name": "三十六分钟记录",
     "group": "课堂曲线",
     "note": "靠近目标区间中心。",
+    "recorder": "一号记录仪",
+    "origin": "base",
     "values": {
       "minute": 36,
       "temperature": 84
@@ -67,6 +75,8 @@ export const seedRecords: Item[] = [
     "name": "四十七分钟记录",
     "group": "课堂曲线",
     "note": "温区下沿附近。",
+    "recorder": "一号记录仪",
+    "origin": "base",
     "values": {
       "minute": 47,
       "temperature": 76
@@ -77,6 +87,8 @@ export const seedRecords: Item[] = [
     "name": "六十二分钟记录",
     "group": "课堂曲线",
     "note": "低于指定温区。",
+    "recorder": "一号记录仪",
+    "origin": "base",
     "values": {
       "minute": 62,
       "temperature": 62
@@ -87,6 +99,8 @@ export const seedRecords: Item[] = [
     "name": "八十五分钟记录",
     "group": "课堂曲线",
     "note": "延长观察。",
+    "recorder": "一号记录仪",
+    "origin": "base",
     "values": {
       "minute": 85,
       "temperature": 53

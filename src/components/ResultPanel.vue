@@ -2,7 +2,8 @@
 import type { Result } from '../core/types'
 import PlotPanel from './PlotPanel.vue'
 import MetricsStrip from './MetricsStrip.vue'
-defineProps<{ result: Result }>()
+import BasisPanel from './BasisPanel.vue'
+const props = withDefaults(defineProps<{ result: Result; showBasis?: boolean }>(), { showBasis: true })
 </script>
 
 <template>
@@ -13,5 +14,6 @@ defineProps<{ result: Result }>()
         <div><h3>{{ finding.title }}</h3><p>{{ finding.detail }}</p></div><StatusPill :tone="finding.tone">{{ finding.value }}</StatusPill>
       </li></ul>
     </section>
+    <BasisPanel v-if="showBasis && result.basis" :basis="result.basis" />
   </div>
 </template>

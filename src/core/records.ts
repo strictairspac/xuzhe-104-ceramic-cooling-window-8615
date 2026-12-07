@@ -7,7 +7,7 @@ export function groupNames(items: Item[]): string[] {
 export function matchingRecords(items: Item[], query: string, group: string) {
   const term = query.trim().toLocaleLowerCase()
   return items.filter(item => {
-    const content = [item.id, item.name, item.group, item.note, ...Object.values(item.values)]
+    const content = [item.id, item.name, item.group, item.note, item.recorder ?? '', item.batchName ?? '', ...Object.values(item.values)]
     return (!group || item.group === group) && content.some(value => String(value).toLocaleLowerCase().includes(term))
   })
 }

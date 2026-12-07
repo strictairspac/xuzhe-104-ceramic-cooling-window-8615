@@ -9,6 +9,7 @@ import { useWorkspace, workspace } from '../store'
 import SectionHead from '../components/SectionHead.vue'
 import RecordTable from '../components/RecordTable.vue'
 import RecordEditor from '../components/RecordEditor.vue'
+import SupplementPanel from '../components/SupplementPanel.vue'
 
 const app = useWorkspace()
 const query = ref('')
@@ -16,12 +17,21 @@ const group = ref('')
 const edited = ref<Item>()
 const editable = computed(() => app.state.role === 'operator')
 const visible = computed(() => matchingRecords(app.state.items, query.value, group.value))
+const notice = ref('')
+function openEditor(item: Item) {
+  if (item.origin === 'supplement') {
+    notice.value = '补录读数保留原值，不能直接改写；如需更正请录入新的补录批次。'
+    return
+  }
+  notice.value = ''
+  edited.value = item
+}
 </script>
 
 <template>
   <main>
     <SectionHead :title="meta.modules[1]" hint="筛选本批资料。演算可直接引用这里的记录。">
-      <AppButton v-if="editable" primary @click="edited = emptyRecord(fields)">新增记录</AppButton>
+      <AppButton v-if="editable" primary @click="notice = ''; edited = emptyRecord(fields)">新增记录</AppButton>
     </SectionHead>
     <section class="panel">
       <div class="filters">
@@ -31,8 +41,10 @@ const visible = computed(() => matchingRecords(app.state.items, query.value, gro
         </label>
         <small>{{ visible.length }} / {{ app.state.items.length }} 条</small>
       </div>
-      <RecordTable :items="visible" :fields="fields" :editable="editable" @edit="edited = $event" />
+      <RecordTable :items="visible" :fields="fields" :editable="editable" @edit="openEditor" />
+      <p v-if="notice" class="feedback" role="alert">{{ notice }}</p>
     </section>
+    <SupplementPanel v-if="editable" />
     <RecordEditor v-if="edited && editable" :source="edited" :on-save="workspace.save" :on-remove="workspace.remove" @close="edited = undefined" />
   </main>
 </template>

@@ -44,3 +44,31 @@
 .comparison-group th, .comparison-group td { padding: .6rem .35rem; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
 .comparison-group tbody tr { border-top: 1px solid var(--line); }
 .comparison-group .pill { margin-block: .2rem; }
+
+.basis-panel { display: grid; gap: 10px; }
+.basis-head { align-items: baseline; justify-content: space-between; }
+.basis-head h2 { margin-bottom: 0; }
+.basis-summary { margin: 0; font-size: 14px; }
+.basis-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.basis-table th, .basis-table td { text-align: start; padding: 9px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+.basis-table thead th { border-top: 0; background: var(--panel-strong); }
+.basis-table .used { font-weight: 600; color: var(--fg); }
+.basis-table .kept { color: var(--muted); }
+.basis-table small, .basis-supplements small { display: block; font-size: 12px; }
+.basis-supplements h3 { margin: 6px 0 4px; }
+.basis-supplements ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.basis-supplements li { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 13px; padding: 7px 10px; background: var(--bg); border-left: 2px solid var(--accent); }
+.supplement-panel { margin-top: 19px; }
+.supplement-form { display: grid; gap: 14px; margin-top: 14px; }
+.supplement-readings { display: grid; gap: 10px; }
+.supplement-row { display: grid; gap: 10px; grid-template-columns: minmax(0,1.2fr) minmax(0,.7fr) minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr) auto; align-items: end; padding: 12px; background: var(--bg); border: 1px solid var(--line); }
+.batch-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+.batch-list li { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; padding: 9px 12px; background: var(--bg); border-left: 2px solid var(--accent); font-size: 13px; }
+.source-cell { display: grid; gap: 2px; }
+.source-cell small { color: var(--muted); font-size: 12px; }
+.selection-note, .stale-note { margin: 10px 0 0; font-size: 13px; }
+.inline-link { background: none; border: 0; padding: 0; color: var(--accent); font-weight: 600; text-decoration: underline; }
+.stale-note { padding: 10px 12px; border: 1px solid var(--warn); background: color-mix(in oklch, var(--warn) 12%, var(--panel)); }
+@media (max-width: 720px) {
+  .supplement-row { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+}
